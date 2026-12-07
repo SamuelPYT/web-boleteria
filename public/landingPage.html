@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventos y compra de boletas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <main class="ventana-principal">
+    <header class="encabezado-principal">
+      <h1>BOLETERÍA.COM</h1>
+      <p>Próximos eventos y compra de boletas</p>
+    </header>
+
+    <nav class="pestanas" aria-label="Pestañas principales">
+      <button class="pestana pestana-activa" type="button" id="pestanaEventos"
+        onclick="cargarCarousel()">Eventos</button>
+      <button class="pestana" type="button" id="pestanaCompra" onclick="abrirPestana()">Compra de
+        boletas</button>
+      <button class="pestana" type="button" id="pestanaCerrarSesion" onclick="cerrarSesion()">Cerrar sesión</button>
+    </nav>
+
+    <!-- Carrusel de imágenes -->
+    <section>
+      <div class="carrusel">
+        <button class="flecha flecha-anterior" id="btnAnterior" onclick="cambiarImagenCarrusel(-1)">
+          &#10094;
+        </button>
+
+        <article class="containerImgs" id="containerImgs"></article>
+
+        <button class="flecha flecha-siguiente" id="btnSiguiente" onclick="cambiarImagenCarrusel(1)">
+          &#10095;
+        </button>
+      </div>
+
+    </section>
+
+
+    <!-- <section class="contenido-principal">
+      <section class="seccion seccion-activa" id="seccionEventos">
+        <h2>Próximos eventos</h2>
+
+        <div class="carrusel">
+          <article class="diapositiva diapositiva-activa">
+            <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=900" alt="Concierto de orquesta con luces de escenario">
+            <div class="detalle-evento">
+              <h3>GUAYACAN ORQUESTA</h3>
+              <p>Fecha: 15 de enero de 2027</p>
+              <p>4 décadas de la feria de Cali.</p>
+              <button class="boton" type="button" onclick="seleccionarEvento('GUAYACAN ORQUESTA')">Comprar boletas</button>
+            </div>
+          </article>
+
+          <article class="diapositiva">
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=900" alt="Concierto de salsa con música en vivo">
+            <div class="detalle-evento">
+              <h3>TITO NIEVES</h3>
+              <p>Fecha: 12 de febrero de 2027</p>
+              <p>Concierto de salsa en Cali.</p>
+              <button class="boton" type="button" onclick="seleccionarEvento('TITO NIEVES')">Comprar boletas</button>
+            </div>
+          </article>
+
+          <article class="diapositiva">
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900" alt="Concierto con cantante y público">
+            <div class="detalle-evento">
+              <h3>CELIA CRUZ</h3>
+              <p>Fecha: 5 de marzo de 2027</p>
+              <p>Concierto de homenaje en Cali.</p>
+              <button class="boton" type="button" onclick="seleccionarEvento('CELIA CRUZ')">Comprar boletas</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="controles-carrusel">
+          <button class="boton-carrusel" type="button" onclick="cambiarDiapositiva(-1)">Anterior</button>
+          <button class="boton-carrusel" type="button" onclick="cambiarDiapositiva(1)">Siguiente</button>
+        </div>
+      </section>
+
+      <section class="seccion" id="seccionCompra">
+        <h2>Compra de boletas</h2>
+
+        <form class="formulario-compra" id="formularioCompra" onsubmit="registrarCompra(event)">
+          <label>Primer nombre
+            <input class="campo" type="text" id="primerNombre" name="primerNombre" required>
+          </label>
+
+          <label>Primer apellido
+            <input class="campo" type="text" id="primerApellido" name="primerApellido" required>
+          </label>
+
+          <label class="campo-completo">Evento
+            <select class="campo" id="evento" name="evento" required>
+              <option value="GUAYACAN ORQUESTA">GUAYACAN ORQUESTA</option>
+              <option value="TITO NIEVES">TITO NIEVES</option>
+              <option value="CELIA CRUZ">CELIA CRUZ</option>
+            </select>
+          </label>
+
+          <label>Cantidad de boletas
+            <input class="campo" type="number" id="cantidadBoletas" name="cantidadBoletas" min="1" max="3" required>
+          </label>
+
+          <p class="nota-compra campo-completo">Por cédula registrada solo se pueden comprar 3 boletas.</p>
+
+          <fieldset class="campo-completo">
+            <legend>Método de pago</legend>
+            <label class="opcion-pago">
+              <input type="radio" name="metodoPago" value="Tarjeta de débito" required> Tarjeta de débito
+            </label>
+            <label class="opcion-pago">
+              <input type="radio" name="metodoPago" value="Tarjeta de crédito"> Tarjeta de crédito
+            </label>
+            <label class="opcion-pago">
+              <input type="radio" name="metodoPago" value="Punto de venta físico"> Punto de venta físico
+            </label>
+          </fieldset>
+
+          <section class="area-compra campo-completo">
+            <h3>Área de compra</h3>
+            <p>La información de la compra será enviada a esta área cuando se habilite el proceso.</p>
+          </section>
+
+          <div class="campo-completo">
+            <button class="boton" type="submit">Registrar compra</button>
+          </div>
+        </form>
+      </section>
+    </section> -->
+  </main>
+
+  <script src="landingLogic.js"></script>
+</body>
+
+</html>

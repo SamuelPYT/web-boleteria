@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <main class="panel">
+    <div class="forma forma-uno"></div>
+    <div class="forma forma-dos"></div>
+    <div class="forma forma-tres"></div>
+    <div class="forma forma-cuatro"></div>
+
+    <section class="bienvenida">
+      <h1>BIENVENIDO</h1>
+      <h2>BOLETERÍA.COM</h2>
+      <p>
+        Inicia sesión para acceder a tu cuenta y explorar las boletas disponibles que manejamos.
+        No te lo pierdas...
+      </p>
+    </section>
+
+    <section class="tarjeta">
+      <h3>Iniciar sesión</h3>
+      <p class="subtitulo">
+        Ingresa tus datos para acceder a tu cuenta y continuar con tu experiencia.
+      </p>
+
+      <input class="campo" type="text" placeholder="Nombre de usuario" id="username">
+
+      <div class="clave-contenedor">
+        <input class="campo" type="password" placeholder="Contraseña" id="password">
+        <button class="mostrar" type="button" id="btnMostrarClave" onclick="mostrarOcultarClave()">MOSTRAR</button>
+      </div>
+
+      <button class="boton-ingresar" type="button" id="btnIniciarSesion" onclick="validarFormulario()">Iniciar
+        sesión</button>
+
+    </section>
+  </main>
+
+  <script src="loginLogic.js"></script>
+</body>
+
+</html>
