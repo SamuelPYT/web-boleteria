@@ -15,6 +15,8 @@ function crearFactura() {
   /* Parsear la información de la compra */
   const compraStorage = JSON.parse(compraGuardada);
 
+  document.getElementById("fechaFactura").textContent = compraStorage.fecha;
+
   document.getElementById("numeroFactura").textContent = compraStorage.numeroFactura;
 
   /* Información del comprador */

@@ -63,11 +63,6 @@ function buscarBoletaPorId(idEvento) {
   return ticketsData.find(boleta => boleta.id === idEvento);
 }
 
-/* Función para sumar los totales de las compras */
-function sumarTotales(compras) {
-  return compras.reduce((total, compra) => total + Number(compra.total), 0);
-}
-
 /* Usuario correcto con el que se va a validar la sesión */
 const userToValidate = {
   username: "Operario",
@@ -135,10 +130,13 @@ app.post("/compras", (req, res) => {
   /* Generar número de factura random */
   const numeroFactura = Math.floor(Math.random() * 1000000);
 
+  /* Generar fecha de la factura */
+  const fechaFactura = new Date().toLocaleDateString();
+
   /* Restar cantidad de boletas en cada compra */
   boleta.availableTickets -= cantidadBoletas;
   /* Acumular las compras registradas por cedula */
-  comprasRegistradas.push({ cedula, evento, cantidad: cantidadBoletas, primerNombre, primerApellido, numeroFactura });
+  comprasRegistradas.push({ cedula, evento, cantidad: cantidadBoletas, primerNombre, primerApellido, numeroFactura, fecha: fechaFactura });
 
   /* Sumar los totales de las compras */
   const totalCompra = boleta.price * cantidadBoletas;
@@ -152,6 +150,7 @@ app.post("/compras", (req, res) => {
     disponibles: boleta.availableTickets,
     numeroFactura,
     total: totalCompra,
+    fecha: fechaFactura,
     comprador: { primerNombre, primerApellido, cedula, }
   });
 });
