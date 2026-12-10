@@ -8,9 +8,9 @@ app.use(express.json());
 /* Ruta estática absoluta: funciona aunque el servidor se inicie desde otra carpeta */
 app.use(express.static(path.join(__dirname, "..", "public")));
 
-/* La raíz abre directamente la página de inicio de sesión */
+/* La raíz redirige al login para que las rutas relativas funcionen */
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "public", "login", "loginPage.html"));
+  res.redirect("/login/loginPage.html");
 });
 
 /* Puerto en el que se ejecutará el servidor */
