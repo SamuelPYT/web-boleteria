@@ -38,7 +38,7 @@ test('Validar usuario y clave', async ({ page }) => {
   await page.click('#btnIniciarSesion');
 
   /* Después del inicio de sesión se abre la ventana de eventos */
-  await expect(page).toHaveURL(/principal\.html/);
+  await expect(page).toHaveURL(/landingPage\.html/);
   await expect(page.getByRole('button', { name: 'Eventos' })).toBeVisible();
 });
 

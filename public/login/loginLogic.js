@@ -32,9 +32,15 @@ async function validarFormulario() {
   }
 
   /* Obtener el usuario correcto del servidor */
-  const obtenerUsuarioCorrecto = await fetch("/userToValidate").then(
-    response => response.json()
-  );
+  const respuesta = await fetch("/userToValidate");
+
+  if (!respuesta.ok) {
+    alert("Servicio no disponible, inténtelo de nuevo más tarde.");
+    console.log("No se pudo obtener el usuario del servidor:", respuesta.status);
+    return;
+  }
+
+  const obtenerUsuarioCorrecto = await respuesta.json();
 
   /* Validar que el usuario y la contraseña sean correctos */
   if (usuarioInput !== obtenerUsuarioCorrecto.username || claveInput !== obtenerUsuarioCorrecto.password) {
@@ -44,5 +50,5 @@ async function validarFormulario() {
 
   alert("Inicio de sesión exitoso.");
   console.log("Inicio de sesión exitoso: abriendo la ventana de eventos");
-  window.location.href = "landingPage.html";
+  window.location.href = "../landing/landingPage.html";
 }

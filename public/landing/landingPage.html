@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventos y compra de boletas</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <main class="ventana-principal">
+    <header class="encabezado-principal">
+      <h1>BOLETERÍA.COM</h1>
+      <p>Próximos eventos y compra de boletas</p>
+    </header>
+
+    <nav class="pestanas" aria-label="Pestañas principales">
+      <button class="pestana pestana-activa" type="button" id="pestanaEventos"
+        onclick="cargarCarousel()">Eventos</button>
+      <button class="pestana" type="button" id="btnComprarBoletas" onclick="cargarFormularioCompra()">Compra de
+        boletas</button>
+      <button class="pestana" type="button" id="pestanaCerrarSesion" onclick="cerrarSesion()">Cerrar sesión</button>
+    </nav>
+
+    <!-- Mensaje inicial antes de cargar la lista -->
+    <p class="mensaje-inicial" id="mensajeInicial">Selecciona "Eventos" para cargar la lista</p>
+
+    <!-- Carrusel de imágenes -->
+    <section class="seccion-carrusel" id="seccionCarrusel">
+      <div class="carrusel">
+        <button class="flecha flecha-anterior" id="btnAnterior" onclick="cambiarImagenCarrusel(-1)">
+          &#10094;
+        </button>
+        <article class="containerImgs" id="containerImgs"></article>
+        <button class="flecha flecha-siguiente" id="btnSiguiente" onclick="cambiarImagenCarrusel(1)">
+          &#10095;
+        </button>
+      </div>
+    </section>
+
+    <!-- Sección de compra de boletas -->
+    <section class="seccion-compra" id="seccionCompra" style="display: none;">
+      <h2>Compra de boletas</h2>
+
+      <form class="formulario-compra" id="formularioCompra" onsubmit="registrarCompra(event)">
+        <label>Primer nombre
+          <input class="input" type="text" id="primerNombre" name="primerNombre" required>
+        </label>
+
+        <label>Primer apellido
+          <input class="input" type="text" id="primerApellido" name="primerApellido" required>
+        </label>
+
+        <label>Cédula
+          <input class="input" type="number" name="cedula" required minlength="6" maxlength="10" pattern="[0-9]{6,10}"
+            title="La cédula debe tener entre 6 y 10 dígitos">
+        </label>
+
+        <label class="label-select">Evento
+          <!-- Data se trae mediante JS -->
+          <select style="margin-bottom: 0px;" class="input" id="selectEvento" name="evento" required
+            onchange="consultarDisponibilidad()">
+            <option value="" selected disabled>Selecciona un evento</option>
+          </select>
+          <p id="boletasDisponibles">Boletas disponibles: </p>
+        </label>
+
+        <label>Cantidad de boletas
+          <input class="input" type="number" id="cantidadBoletas" name="cantidadBoletas" min="1" max="3" required>
+        </label>
+
+        <div class="nota-compra">
+          <p>Por cédula registrada solo se pueden comprar 3 boletas.</p>
+        </div>
+
+        <fieldset class="campo-completo">
+          <legend>Método de pago</legend>
+          <label class="opcion-pago">
+            <input type="radio" name="metodoPago" value="Tarjeta de débito" required> Tarjeta de débito
+          </label>
+          <label class="opcion-pago">
+            <input type="radio" name="metodoPago" value="Tarjeta de crédito"> Tarjeta de crédito
+          </label>
+          <label class="opcion-pago">
+            <input type="radio" name="metodoPago" value="Punto de venta físico"> Punto de venta físico
+          </label>
+        </fieldset>
+
+        <div class="campo-completo">
+          <button class="boton" type="submit">Registrar compra</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="landingLogic.js"></script>
+</body>
+
+</html>

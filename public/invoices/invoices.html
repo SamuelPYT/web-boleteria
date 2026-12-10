@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facturas</title>
+  <link rel="stylesheet" href="./invoiceStyle.css">
+</head>
+
+<body>
+  <main class="panel">
+    <div class="forma forma-uno"></div>
+    <div class="forma forma-dos"></div>
+    <div class="forma forma-tres"></div>
+    <div class="forma forma-cuatro"></div>
+
+    <section class="factura">
+
+      <h1>Factura de Compra</h1>
+
+      <p>Gracias por tu compra. Aquí están los detalles de tu transacción:</p>
+
+      <div class="encabezado-factura">
+        <div>
+          <strong>Fecha:</strong>
+          <span id="fechaFactura"></span>
+        </div>
+
+        <div>
+          <strong>Factura No:</strong>
+          <span id="numeroFactura"></span>
+        </div>
+      </div>
+
+      <div class="datos-comprador">
+        <div>
+          <strong>Facturado a:</strong>
+          <p id="nombreComprador"></p>
+          <p id="cedulaComprador"></p>
+        </div>
+
+        <div class="datos-empresa">
+          <strong>Vendido por:</strong>
+          <p>Cali Ventas</p>
+          <p>Venta de boletas para eventos</p>
+        </div>
+      </div>
+
+      <div class="detalle-compra">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Evento</th>
+              <th>Descripción</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+            </tr>
+          </thead>
+
+          <tbody id="tablaDetalle">
+          </tbody>
+
+          <tfoot>
+            <tr>
+              <td colspan="3">Subtotal:</td>
+              <td id="subtotalFactura"></td>
+            </tr>
+
+            <tr>
+              <td colspan="3">Total:</td>
+              <td id="totalFactura"></td>
+            </tr>
+          </tfoot>
+        </table>
+
+      </div>
+
+      <p class="mensaje-final">¡Gracias por comprar con nosotros!</p>
+
+      <div class="acciones-factura">
+        <button onclick="descargarFactura()">
+          Descargar factura
+        </button>
+
+        <button onclick="volverLanding()">
+          Volver al inicio
+        </button>
+      </div>
+    </section>
+  </main>
+
+</body>
+
+<script src="./invoices.js"></script>
+
+</html>

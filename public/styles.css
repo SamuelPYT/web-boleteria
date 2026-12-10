@@ -124,7 +124,8 @@ body {
   margin-bottom: 22px;
 }
 
-.campo {
+.campo,
+.input {
   width: 100%;
   height: 44px;
   padding: 0 14px;
@@ -137,11 +138,13 @@ body {
   outline: none;
 }
 
-.campo::placeholder {
+.campo::placeholder,
+.input::placeholder {
   color: #98a2b3;
 }
 
-.campo:focus {
+.campo:focus,
+.input:focus {
   border-color: #0a6fe6;
 }
 
@@ -197,6 +200,7 @@ body {
 .ventana-principal {
   width: 100%;
   max-width: 960px;
+  min-height: 600px;
   padding: 28px;
   border-radius: 24px;
   background: #ffffff;
@@ -225,6 +229,21 @@ body {
   display: flex;
   gap: 10px;
   margin: 25px 0;
+}
+
+/* Mensaje inicial antes de cargar la lista */
+.mensaje-inicial {
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #8a94a6;
+  font-size: 14px;
+}
+
+.seccion-carrusel {
+  display: none;
 }
 
 /* Sección de carrusel de imagenes */
@@ -256,6 +275,33 @@ body {
   object-fit: cover;
   object-position: center;
   border-radius: 10px;
+}
+
+/* Mensaje de boletas agotadas */
+.mensaje-agotado {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: white;
+  font-size: 55px;
+  font-weight: bold;
+  letter-spacing: 5px;
+
+  background: rgba(0, 0, 0, 0.50);
+
+  text-shadow: 2px 2px 8px black;
+
+  z-index: 2;
+
+  pointer-events: none;
 }
 
 /* Información encima de la imagen */
@@ -318,4 +364,68 @@ body {
 
 .flecha-siguiente {
   right: 15px;
+}
+
+/* Sección de compra de boletas */
+.seccion-compra {
+  border: 1px solid #d9dee7;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.seccion-compra h2 {
+  margin-bottom: 15px;
+}
+
+.nota-compra {
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background-color: #e97d7d;
+  color: white;
+  padding: 10px;
+  width: 40%;
+}
+
+.label-select p {
+  margin-bottom: 36px;
+  background-color: #19ce40;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+  width: 20%;
+  margin-top: 10px;
+}
+
+/* Selección de método de pago */
+.campo-completo {
+  width: 100%;
+}
+
+.formulario-compra fieldset {
+  border: 1px solid #d9dee7;
+  border-radius: 7px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.formulario-compra legend {
+  padding: 0 6px;
+  color: #123c6e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.opcion-pago {
+  display: block;
+  margin: 8px 0;
+  color: #4a5568;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.opcion-pago input {
+  accent-color: #0a6fe6;
+  margin-right: 8px;
+  cursor: pointer;
 }
